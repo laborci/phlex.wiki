@@ -6,6 +6,7 @@ Welcome to the phlex wiki!
 * [Konfiguráció](configuration)
 * [ServiceManager](servicemanager)
 * [Adatbázis](database)
+* [RedFox - Entitások](entities)
 	* Apache
 	* config.php
 	* Env
