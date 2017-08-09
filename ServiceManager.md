@@ -1,6 +1,6 @@
 # ServiceManager
 
-A phlex keretrendszerbe egy laza szervízmenedzser lett megvalósítva. Ez - többek között a konfiguráció pont alatt tárgyalt **Env**-el együtt képezi a rendszer egyik sarokpontját.
+A phlex keretrendszerbe egy laza szervízmenedzser lett megvalósítva. Ez - többek között - [Env](env)-el együtt képezi a rendszer egyik sarokpontját.
 
 A ServiceManager megvalósítás a lusta programozó szervíz kiszolgálója.
 

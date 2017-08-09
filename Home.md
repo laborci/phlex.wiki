@@ -6,6 +6,7 @@ A Phlexet könnyű tanulni és ebben segít az, hogy a PHP Storm szinte minden p
 * [Installáció](installation)
 * [Fájlstruktúra](file-structure)
 * [Konfiguráció](configuration)
+* [Env](env)
 * [ServiceManager](servicemanager)
 * [Adatbázis](database)
   * [Access](database-access)
