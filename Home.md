@@ -1,7 +1,7 @@
 Welcome to the phlex wiki!
 
 # Phlex
-* [Installáció](installatio)
+* [Installáció](installation)
 * [Fájlstruktúra](file-structure)
 * Konfiguráció
 	* Apache
