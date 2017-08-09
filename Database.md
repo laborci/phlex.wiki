@@ -4,4 +4,4 @@ Természetesen Phlex-ben használhatsz adatbázisokat, sőt a RedFox motorral ki
 * [Access](database-access)
 * [Request](database-request)
 * [Filter](database-filter)
-* [Source](database-source)
+* [Source](database-datasource)
