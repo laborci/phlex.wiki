@@ -10,4 +10,4 @@ Welcome to the phlex wiki!
   * [Request](database-request)
   * [Filter](database-filter)
   * [Source](database-datasource)
-* [RedFox - Entitások](entities)
+* [RedFox - Entitások](redfox)
