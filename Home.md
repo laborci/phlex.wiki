@@ -1,17 +1,12 @@
 Welcome to the phlex wiki!
 
 # Phlex
-* [Installáció](install)
-* Fájlstruktúra
+* [Installáció](installatio)
+* [Fájlstruktúra](file-structure)
 * Konfiguráció
 	* Apache
-		* Vhost
-		* public/.htaccess
-		* public/files/.htaccess
 	* config.php
 	* Env
-		* load
-		* get
 * Cli
 * Entitások
 	* RedFox Koncepció	
