@@ -4,7 +4,7 @@ Welcome to the phlex wiki!
 * [Installáció](installation)
 * [Fájlstruktúra](file-structure)
 * [Konfiguráció](configuration)
-* [ServiceManager](service-manager)
+* [ServiceManager](servicemanager)
 * [Adatbázis](database)
 	* Apache
 	* config.php
