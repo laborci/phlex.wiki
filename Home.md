@@ -1,13 +1,94 @@
 Welcome to the phlex wiki!
 
 # Phlex
+* [Installáció](install)
+* Fájlstruktúra
+* Konfiguráció
+	* Apache
+		* Vhost
+		* public/.htaccess
+		* public/files/.htaccess
+	* config.php
+	* Env
+		* load
+		* get
+* Cli
+* Entitások
+	* RedFox Koncepció	
+	* Cli parancsok
+	* Model
+		* Fields
+		* Relációk
+		* Csatolt fileok
+		* Repository
+	* Repository
+		* Database Request
+		* Filter
+		* Szekunder repository
+	* Entity
+		* Fields
+		* Relációk
+		* Csatolt fileok
+		* Thumbnailek
+* Web pipeline
+	* Launcher
+	* Router
+	* Responder
+	* Middleware
+* T-Rex
+* CustomTag
+* Storage
+* Session Container
+* Auth concept
+* Logger
+* ServiceManager
+	* bind
+	* get
+	* ServiceFactroy
+	* Auto Dependency Injection	
+
+
+
+
 
 ## [Installáció](install)
 
 ## Fájlstruktúra
+```
+|-- 🗂 App - az applikációd kódja
+|   |-- 🗂 Cli - A Cli commandjaid
+|   |-- 🗂 Entity - az entitásaid
+|   |-- 🗂 Site - a sitejaid
+|   |-- Env.php - a környezeti file
+|-- 🗂 config - konfigurációs állományok helye
+|   |-- 📝 config.php - a konfigurációs file
+|   |-- 📝 local.conf - apache konfiguráció
+|-- 🗂 node_modules - npm packages
+|-- 🗂 public - a publikus gyökér
+|   |-- 🗂 bower - bower packages
+|   |-- 🗂 dist - a webpack ide fordítja a csomagokat
+|   |-- 🗂 files - a feltöltött fileok
+|   |-- 🗂 img - statikus képek
+|   |-- 🗂 thumbnails - a legyártott thumbnailek
+|   |-- 📝 .htaccess - apache konfiguráció
+|   |-- 📝 favicon.ico - :)
+|   |-- 📝 index.php - az applikáció belépési pontja
+|-- 🗂 var - rendszer által írt mappa
+|   |-- 🗂 caches - a rendszer cachei
+|   |   |-- 🗂 responses - a responderek kimenetei
+|   |   |-- 🗂 templates - a responder template-ek 
+|   |-- 🗂 log - logfileok 
+|-- 🗂 vendor - composer packages
+|-- 📝 autoload.php - the autoloader
+|-- 📝 bower.json - bower packages
+|-- 📝 composer.json - composer packages
+|-- 📝 package.php - node packages
+|-- 📝 phlex - a phlex cli
+|-- 📝 webpack.config.js
+```
 
 * **App** - az applikáció helye, namespace root
-	* **Entity** - az entitásaink helye
+* **Entity** - az entitásaink helye
 	* **Site** - a sitejaink helye
 	* *Env.php* - a környezeti beállításaink
 * **config** - konfigurációs állományok helye
