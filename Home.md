@@ -3,7 +3,7 @@ Welcome to the phlex wiki!
 # Phlex
 * [Installáció](installation)
 * [Fájlstruktúra](file-structure)
-* Konfiguráció
+* [Konfiguráció](configuration)
 	* Apache
 	* config.php
 	* Env
