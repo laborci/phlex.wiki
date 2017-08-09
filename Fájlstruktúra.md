@@ -1,4 +1,4 @@
-#Fájlstruktúra
+# Fájlstruktúra
 
 A projekted az alábbiak szerint fog szerveződni. Természetesen ettől eltérhetsz, de nem véletlen találtuk ki ezt a struktúrát, ha jót akarsz magadnak, akkor követed! :)
 
