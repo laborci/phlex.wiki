@@ -28,4 +28,6 @@ A fenti parancs két fájlt hoz léter a **config** könytárban és egy *.htacc
 ```
 Ennek hatására léterjön egy user tábla az adatbázisban és belekerül egy darab felhasználó (login: **elvis@presley.com**, password: **vegas**)
 
-7. Már csak a tesztelés maradt hátra, az 5-ös pontban megadott domain-en (pl:yourawesome.com) teszteld, hogy sikerült e minden! (http://www.yourawesome.com és http://admin.youravesome.com)
+7. Teszteld a böngészőben!
+
+Az 5-ös pontban megadott domain-en (pl:yourawesome.com) teszteld, hogy sikerült e minden! (http://www.yourawesome.com és http://admin.youravesome.com)
