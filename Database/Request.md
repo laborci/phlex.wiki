@@ -11,99 +11,99 @@ $users = $request
 	->asc('name') // név szerint sorbarendezve
 	->collect(10,50); // 10 darabot kérünk az 50.-től
 ```
->```sql
+```sql
 SELECT * FROM `user` WHERE age>'18' ORDER BY `name` ASC LIMIT 10 OFFSET 50
 ```
 
 ## Konstruktor
-```php
-__construct(Access $access, \Closure $converter = null) 
-```
->A konstruktorban meg kell adnod a kapcsolatot ($access), amit a Request használni fog. Opcionális paraméterként megadhatsz egy függvényt ($converter), ami konvertálja a visszakapott értékeket.  Bonyolultnak tünhet a konstruktor szignatúra, de Phlexben a Request objektumokat a legtöbb esetben már készen, felparaméterezve fogod megkapni.
+##### `__construct(Access $access, \Closure $converter = null) `
+A konstruktorban meg kell adnod a kapcsolatot ($access), amit a Request használni fog. Opcionális paraméterként megadhatsz egy függvényt ($converter), ami konvertálja a visszakapott értékeket.  Bonyolultnak tünhet a konstruktor szignatúra, de Phlexben a Request objektumokat a legtöbb esetben már készen, felparaméterezve fogod megkapni.
 
 ## Konverter
-```php
-setConverter(\Closure $converter = null):Request
-```
->Megadhatsz egy konvertert a Requestedhez. Ha null paramétert adsz át, akkor törlöd a konvertert. A konverter feladata, hogy módosítson minden egyes sort, amit a requested visszaad. Például az alábbi konvertert megadva MyClass objektumokat kapsz vissza a lekérdezésed végén, amik a rekordokkal lesznek példányosítva.
+##### `setConverter(\Closure $converter = null):Request`
+Megadhatsz egy konvertert a Requestedhez. Ha null paramétert adsz át, akkor törlöd a konvertert. A konverter feladata, hogy módosítson minden egyes sort, amit a requested visszaad. Például az alábbi konvertert megadva MyClass objektumokat kapsz vissza a lekérdezésed végén, amik a rekordokkal lesznek példányosítva.
 
->```php
-$request->setConverter(function ($record){ return new MyClass($record); })
+```php
+$request->setConverter(
+	function ($record){
+		return new MyClass($record);
+	}
+);
 ```
 
 ## Asszociatív lekérdezés
-```php
-key(string $key):Request
-```
->Amennyiben a lekérdezés egyik oszlopát szeretnéd, hogy a kulcsa legyen a visszakapott rekordok tömbjének, akkor azt ebben a metódusban adhatod meg.
+##### `key(string $key):Request`
+Amennyiben a lekérdezés egyik oszlopát szeretnéd, hogy a kulcsa legyen a visszakapott rekordok tömbjének, akkor azt ebben a metódusban adhatod meg.
 
 ## SELECT ?
-```php
-select(string $sql, ...$sqlParams):Request
-```
->Itt adhatod meg, hogy mely mezőket szeretnéd lekérdezni.
+##### `select(string $sql, ...$sqlParams):Request`
+Itt adhatod meg, hogy mely mezőket szeretnéd lekérdezni.
 
 ## FROM ?
-```php
-from(string $sql, ...$sqlParams):Request
-```
->Itt adhatod meg, hogy honnan történjen a lekérdezés, tipikusan egy tábla nevével szoktuk paraméterezni.
+##### `from(string $sql, ...$sqlParams):Request`
+Itt adhatod meg, hogy honnan történjen a lekérdezés, tipikusan egy tábla nevével szoktuk paraméterezni.
 
 ## WHERE ?
-```php
-where(Filter $filter = null):Request
-```
->Itt megadhatsz egy filtert, ami a keresési feltételeket tartalmazza.
+##### `where(Filter $filter = null):Request`
+Itt megadhatsz egy filtert, ami a keresési feltételeket tartalmazza.
 
 ## ORDER BY ?
-```php
-asc($field):Request
-desc($field):Request
-```
->Növekvő és csökkenő rendezés a megadott mező alapján.
+##### `asc($field):Request`
+##### `desc($field):Request`
+Növekvő és csökkenő rendezés a megadott mező alapján.
 
-```php
-ascIf($condition, $field):Request
-descIf($condition, $field):Request
-```
->Amennyiben a **$condition** értéke igaz, akkor fűzi csak hozzá a sorbarendezést.
-```php
-order($order):Request
-orderIf($condition, $order):Request
-```
->Az **order** és az **orderIf** közötti különbség pont annyi, mint pár sorral feljebb, mondjuk az **and** és az **andIf** között. Az **$order** argumentum viszont érdekesebb, ugyanis ez két tipusú paramétert fogadhat:
+---
+
+##### `ascIf($condition, $field):Request`
+##### `descIf($condition, $field):Request`
+Amennyiben a **$condition** értéke igaz, akkor fűzi csak hozzá a sorbarendezést.
+
+---
+
+##### `order($order):Request`
+##### `orderIf($condition, $order):Request`
+Az **order** és az **orderIf** közötti különbség pont annyi, mint pár sorral feljebb, mondjuk az **and** és az **andIf** között. Az **$order** argumentum viszont érdekesebb, ugyanis ez két tipusú paramétert fogadhat:
 
 * string esetében a megadott stringet írja az "ORDER BY" mögé
 * tömb esetében viszont egy rendezési rendszert is megadhatsz. A tömb kulcsai a mezők, az értékük ASC és DESC lehet a rendezés irányától függően.
 
+---
 
 Az fenti sorrendezést szabályozó metódusokat meghívva azok egymásra épülnek. Az alábbi példa bemutatja:
 
 ```php
 $request->desc('height')->asc('age')->asc('name');
 ```
->```sql
+```sql
 ... ORDER BY `height` DESC,`age` ASC, `name` ASC ...
 ```
 
-### SQL 
-#### getSql():string
+## SQL 
+##### `getSql():string`
 Visszaadja az SQL-t, amit a request objektum reprezentál.
 
-### Lekérdezések
+## Lekérdezések
 
-#### count():int
+##### `count():int``
 Egyszerűsíti a lekérdezésed és csak az annak megfelelő sorok számával tér vissza.
 
-#### pick()
+---
+
+##### `pick()`
 Egyetlen egy sor lekérdezése. Ha nincs találat, akkor null-al tér vissza.
 
-#### collect($limit=null, $offset=null)
+---
+
+##### `collect($limit=null, $offset=null)``
 Több sor lekérdezése. Megadhatdo, hogy hány sort és milyen offsettel szeretnél lekérdezni. Ha nincs találat, akkor egy üres tömbbel tér vissza.
 
-#### collectPage($pageSize, $page, &$count)
+---
+
+##### `collectPage($pageSize, $page, &$count)`
 Ha lapozásos lekérdezést szeretnél használni, ezt a metódust kell használnod. Megadhatod, hogy hány elemet szeretnél látni egy lapon, hányadik lapot szeretnéd lekérdezni és egy cím szerint átvett változóba azt is visszakapod, hogy hány elem van összesen, hogy a lapozó interface-edet könnyen fel tudd építeni.
 
-#### collectData($limit = null, $offset = null)
-#### collectPageData($pageSize, $page, &$count)
-Ez a két metódus nagyon hasonlít a fentiekre - a fentiek is ezeket használják a lekérdezéshez - azzal a különbséggel, hogy ezek akkor sem használják a konvertert, ha az már meg van adva.
+---
+
+##### `collectData($limit = null, $offset = null)`
+##### `collectPageData($pageSize, $page, &$count)`
+Ez a két metódus nagyon hasonlít a fenti collect, collectPage metódusokra. Igazából a motorháztető alatt a fentiek is ezeket használják a lekérdezéshez - azzal a különbséggel, hogy ezek nem használják a megadott konvertert.

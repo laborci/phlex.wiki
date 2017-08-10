@@ -45,94 +45,84 @@ Egy sort ad vissza a megadott táblából, mégpedig az id mezőre szűrve.
 ##### `getRowsById(string $table, array $ids)`
 Nagyon hasonló a **getRowById**-hoz, csak több sort ad vissza, hiszen több azonosítót is fogad az $ids tömbben.
 
-```php
-getValue(string $sql, ...$sqlParams)
-```
->Egyetlen egy (az első) sornak egyetlen egy (az első) értékét fogja visszaadni.
+---
+
+##### `getValue(string $sql, ...$sqlParams)`
+
+Egyetlen egy (az első) sornak egyetlen egy (az első) értékét fogja visszaadni.
 
 ```php
 $userName = $access->getValue("SELECT name FROM user WHERE id=$1", $userId);
 ```
 
-```php
-getValues(string $sql, ...$sqlParams)
-```
->Lekérdezi az sql alapján, de csak az első oszlopot adja vissza, nem a teljes sorokat. Így tudsz lekérdezni például csak e-mail címeket egy user táblából.
+---
 
-```php
-getValuesWithKey(string $sql, ...$sqlParams)
-```
->A **getValues**-hoz hasonlóan értékeket ad vissza, mégpedig az SQL-edben szereplő második mező alapján, ugyanis az első mező a visszaadott asszociatív tömb kulcsa lesz.
+##### `getValues(string $sql, ...$sqlParams)`
+
+Lekérdezi az sql alapján, de csak az első oszlopot adja vissza, nem a teljes sorokat. Így tudsz lekérdezni például csak e-mail címeket egy user táblából.
+
+---
+
+##### `getValuesWithKey(string $sql, ...$sqlParams)`
+
+A **getValues**-hoz hasonlóan értékeket ad vissza, mégpedig az SQL-edben szereplő második mező alapján, ugyanis az első mező a visszaadott asszociatív tömb kulcsa lesz.
 
 ## Beszúrás
 
-```php
-insert(string $table, array $data, bool $ignore = false):int
-```
->A nevének megfelelően egy sort szúr be a paraméterként kapott táblába (**$table**). Az adatokat egy asszociatív tömbben kell átadnod (**$data**). Ha `INSERT IGNORE` szerű beszúrást szeretnéd, akkor az **$ignore** argumentumot igazra kell állítanod. A metódus a beszúrt sor azonosítójával tér vissza.
+##### `insert(string $table, array $data, bool $ignore = false):int`
+A nevének megfelelően egy sort szúr be a paraméterként kapott táblába (**$table**). Az adatokat egy asszociatív tömbben kell átadnod (**$data**). Ha `INSERT IGNORE` szerű beszúrást szeretnéd, akkor az **$ignore** argumentumot igazra kell állítanod. A metódus a beszúrt sor azonosítójával tér vissza.
 
 ## Módosítás
 
-```php
-update(string $table, Filter $filter, array $data):int
-```
->Az **insert**-hez hasonló szignatúrával találkozhatsz az update metódusban is. Meg kell adnod, hogy melyik táblába (**$table**) milyen adatokat (**$data**) szeretnél módosítani. Visszatérési értékként a módosított rekordok számát kapod.
+##### `update(string $table, Filter $filter, array $data):int`
+Az **insert**-hez hasonló szignatúrával találkozhatsz az update metódusban is. Meg kell adnod, hogy melyik táblába (**$table**) milyen adatokat (**$data**) szeretnél módosítani. Visszatérési értékként a módosított rekordok számát kapod.
 
->Viszont észreveheted, hogy egy új argumentumot is használunk (**$filter**), ami egy [**Filter**](Filter.md) példány. Ezzel az objektummal az **UPDATE** sql **WHERE** szegmensét tudod egyszerűen definiálni.
+Viszont észreveheted, hogy egy új argumentumot is használunk (**$filter**), ami egy [**Filter**](Filter.md) példány. Ezzel az objektummal az **UPDATE** sql **WHERE** szegmensét tudod egyszerűen definiálni.
 
-```php
-updateById(string $table, int $id, array $data):int
-```
->Nagyon hasonló a fenti **update** metódushoz, csak ez a szűréshez nem egy Filtert használ, hanem egyetlen sort módosít a megadott **$id** szerint.
+---
+
+##### `updateById(string $table, int $id, array $data):int`
+Nagyon hasonló a fenti **update** metódushoz, csak ez a szűréshez nem egy Filtert használ, hanem egyetlen sort módosít a megadott **$id** szerint.
 
 ## Törlés
 
-```php
-delete(string $table, Filter $filter):int
-```
->Töröl a megadott táblából a megadott Filterre szűrve. Visszatérésként a törölt sorok számát adja vissza.
+##### `delete(string $table, Filter $filter):int`
+Töröl a megadott táblából a megadott Filterre szűrve. Visszatérésként a törölt sorok számát adja vissza.
 
-```php
-deleteById(string $table, int $id):int
-```
->Egy sort töröl a táblából a megadott azonosító alapján.
+---
+
+##### `deleteById(string $table, int $id):int`
+Egy sort töröl a táblából a megadott azonosító alapján.
 
 ## Escape & Quote
 Ezeket a metódusokat ritkán kell használni, úgy alakítottuk ki a rendszert, hogy ahol csak lehet, ott automatikusan legyenek használva.
 
-```php
-buildSQL(string $sql, array $sqlParams = []):string
-quote($subject, bool $quote = true):string
-quoteArray(array $array, bool $quote = true):array
-escapeSQLEntity($subject):string
-escapeSQLEntities(array $array):array
-```
+##### `buildSQL(string $sql, array $sqlParams = []):string`
+##### `quote($subject, bool $quote = true):string`
+##### `quoteArray(array $array, bool $quote = true):array`
+##### `escapeSQLEntity($subject):string`
+##### `escapeSQLEntities(array $array):array`
+
 
 ## Tranzakció kezelés
-```php
-beginTransaction():bool
-commit():bool
-rollBack():bool
-inTransaction():bool
-```
+##### `beginTransaction():bool`
+##### `commit():bool`
+##### `rollBack():bool`
+##### `inTransaction():bool`
 
 ## Tábla struktúra lekérdezés / manipuláció
-```php
-tableExists(string $table):bool
-getTableType(string $table):string
-renameTable(string $from, string $to):void
-addTable(string $table, string $properties):void
-deleteTable(string $table):void
-addView(string $view, string $select):void
-deleteView(string $view):void
-```
+##### `tableExists(string $table):bool`
+##### `getTableType(string $table):string`
+##### `renameTable(string $from, string $to):void`
+##### `addTable(string $table, string $properties):void`
+##### `deleteTable(string $table):void`
+##### `addView(string $view, string $select):void`
+##### `deleteView(string $view):void`
 
 ## Adatbázis mező lekérdezés / manipuláció
-```php
-fieldExists(string $table, string $field):bool
-addField(string $table, string $field, string $properties):void
-deleteField(string $table, string $field):void
-getFieldList(string $table):array
-getFieldData(string $table):array
-getEnumValues(string $tableName, string $field):array
-```
+##### `fieldExists(string $table, string $field):bool`
+##### `addField(string $table, string $field, string $properties):void`
+##### `deleteField(string $table, string $field):void`
+##### `getFieldList(string $table):array`
+##### `getFieldData(string $table):array`
+##### `getEnumValues(string $table, string $field):array`

@@ -2,7 +2,7 @@
 #### 1. Hozd létre a projektet!
 
 ```
-composer create-project laborci/phlex-project **MyAwesome** --stability dev
+composer create-project laborci/phlex-project YourAwesome --stability dev
 cd MyAwesome
 ```
 #### 2. Installáld a JS függőségeket!

@@ -1,12 +1,14 @@
 # Konfiguráció
-A rendszer konfigurációja viszonylag könnyen gyorsan és fájdalommentesen megoldhatód, a **phlex px:configure** cli paranccsal. Ez a parancs, a lent említett fájlokat generálja majd neked (local.conf, config.php, .htaccess).
+A rendszer konfigurációja viszonylag könnyen gyorsan és fájdalommentesen megoldhatód, a 
+##### `phlex px:configure`
+cli paranccsal. Ez a parancs, a lent említett fájlokat generálja majd neked (local.conf, config.php, .htaccess).
 
 ## Apache
 ### config/local.conf
 
 A rendszer által generált vhost file az alábbiak szerint néz ki. Ami különlegessége van, hogy minden egyes hostot, amit a rendszered szolgál ki, egyetlen egy darab VirtualHost-ban definiálsz, tipikusan az alábbiak szerint.
 
-```
+```apacheconf
 <VirtualHost *:80>
 	ServerName phlexproject.dev
 	ServerAlias *.phlexproject.dev
@@ -22,7 +24,7 @@ A rendszer által generált vhost file az alábbiak szerint néz ki. Ami külön
 ### public/.htaccess
 Ennek a fájlnak a tartalmát természetesen - amennyiben módodban áll - beleteheted a vhost állományba is.
 
-```
+```apacheconf
 php_flag session.cookie_httponly on
 php_flag log_errors on
 php_flag display_errors off
@@ -41,7 +43,7 @@ Néhány php direktíván kívül beállításra kerül egy URL Rewriter is, ami
 ### public/files/.htaccess
 Ez egy nagyon egyszerű file, alapesetben meggátolja, hogy az itt levő .php fileokat a php értelmező értelmezze, ugyanis ide kerülnek a felhasználók által felöltött állományok.
 
-```
+```apacheconf
 php_flag engine off
 ```
 

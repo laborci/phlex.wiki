@@ -36,16 +36,16 @@ A Repository osztály felel az entitásaid és az adatbázis közötti kapcsolat
 ## Cli
 Úgy döntöttünk, hogy kényelmetlen lenne minden egyes entitásodhoz kézzel lérehozni ezt a sok fájlt, ezért készítettünk hozzá egy kis segítséget.
 
-#### px:create-entity name (table) (database)
+##### `phlex px:create-entity <name> [<]table>] [<database>]`
 
-> Ezzel a paranccsal hozhatsz létre entitásokat. Meg kell add az entitás nevét. Amennyiben az megegyezik az adatbázis tábla nevével (azaz hasonlít rá: pl: BlogPost entitásnév -> blog_post táblanév) akkor a tábla nevét nem kötelező megadni. Ha az eredeti adatbázisnevet használod (database) és abban található az entitásod táblája, akkor azt is elhagyhatod.
+Ezzel a paranccsal hozhatsz létre entitásokat. Meg kell add az entitás nevét. Amennyiben az megegyezik az adatbázis tábla nevével (azaz hasonlít rá: pl: BlogPost entitásnév -> blog_post táblanév) akkor a tábla nevét nem kötelező megadni. Ha az eredeti adatbázisnevet használod (database) és abban található az entitásod táblája, akkor azt is elhagyhatod.
 Ez a parancs nem csinál mást, mint létrehozza az entitás osztályokat, de semmi más okos dolgot nem művel velük.
 
-#### px:update-entity name
-> Az update az, aki már komoly munkát végez, ugyanis ez az a parancs, aki elmegy az adatbázisod megfelelő táblájához, megnézi, hogy abban milyen mezők vannak és azokat a mezőket beírja a Model osztályodba automatikusan. Ha munka közben hozzáadsz vagy megszüntetsz egy adatbázismezőt, akkor futtasd le az update-et, hogy a Modelljeid kövessék a változásokat.
+##### `phlex px:update-entity <name>`
+ Az update az, aki már komoly munkát végez, ugyanis ez az a parancs, aki elmegy az adatbázisod megfelelő táblájához, megnézi, hogy abban milyen mezők vannak és azokat a mezőket beírja a Model osztályodba automatikusan. Ha munka közben hozzáadsz vagy megszüntetsz egy adatbázismezőt, akkor futtasd le az update-et, hogy a Modelljeid kövessék a változásokat.
 
-#### px:update-entities
-> Majdnem ugyan azt csinálja mint az előző parancs, de válogatás nélkül az összes entitásodat frissíteni fogja.
+##### `phlex px:update-entities`
+Majdnem ugyan azt csinálja mint az előző parancs, de válogatás nélkül az összes entitásodat frissíteni fogja.
 
-#### px:decorate-entity name
-> Végül, miután frissültek az modellek, te is beléjük írtál ezt-azt, nincs más hátra, mint dekorálni az entitásokat. Ez a parancs nem kódot ír, hanem a kódjaid elején levő docblockokat frissíti a Modelled aktuális állapotához, hogy - amennyiben jó IDE-t használsz - az segíthessen neked a programozásban.
+##### `phlex px:decorate-entity <name>`
+Végül, miután frissültek az modellek, te is beléjük írtál ezt-azt, nincs más hátra, mint dekorálni az entitásokat. Ez a parancs nem kódot ír, hanem a kódjaid elején levő docblockokat frissíti a Modelled aktuális állapotához, hogy - amennyiben jó IDE-t használsz - az segíthessen neked a programozásban.
