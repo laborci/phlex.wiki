@@ -15,7 +15,7 @@ Az SqlBuilder nagyon egyszerű string behelyettesítésen alapul, viszont minden
 ```php
 $rows = $access->getRows("SELECT * FROM @1 WHERE id=$2 AND age>$3", 'user', 12345, 18);
 ```
->```sql
+```sql
 SELECT * FROM `user` WHERE id='12345' AND age>18
 ```
 
