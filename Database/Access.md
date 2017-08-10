@@ -48,9 +48,9 @@ getRowsById(string $table, array $ids)
 ```php
 getValue(string $sql, ...$sqlParams)
 ```
->Egyetlen egy (az elős) sornak egyetlen egy (az első) értékét fogja visszaadni.
+>Egyetlen egy (az első) sornak egyetlen egy (az első) értékét fogja visszaadni.
 
->```php
+```php
 $userName = $access->getValue("SELECT name FROM user WHERE id=$1", $userId);
 ```
 
