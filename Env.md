@@ -26,9 +26,10 @@ class Env extends \Phlex\Sys\Environment {
 
 }
 ```
-Az `initialize` metódus áll rendelkezésre ahhoz, hogy a saját beállításainkat megejtsd a környezeten, azaz, mint a fenti példában a szervízmenedzserhez hozzáadódnak a Loggerek, illetve egy adatbáziskapcsolat.
 
-Az Env kifele csak egy statikus api-n keresztül kommunikál, belül természetesen egy singleton példányt hoz létre.
+Az **initialize** metódus áll rendelkezésre ahhoz, hogy a saját beállításainkat megejtsd a környezeten, azaz, mint a fenti példában a szervízmenedzserhez hozzáadódnak a Loggerek, illetve egy adatbáziskapcsolat.
+
+Az Env a nagyvilág felé csak egy statikus api-n keresztül kommunikál - ami belül természetesen egy singleton példányt hoz létre és azzal dolgozik.
 
 ##### `Env::load();`
 Az alkalmazás inicializálásakor, legyen szó Cli interface-ről, vagy Webről, mindig az egyik első mozdulat az **Env::load()** metódus meghívása. Ebből egyik a fent említett load, ami betölti a config.php-ban tárolt adatokat és kiegészíti azokat még saját kulcsokkal.

@@ -11,8 +11,12 @@ $newUserId = $user->save();
 ```
 Az entitás osztályok teljesen üresen jönnek létre, minden további metódust, amit használnak neked kell megírnod, hiszen azok már az entitásaid sajátjai lesznek.
 
+## Docblock
+
+Ha lefuttattad a dekorátor scriptet, akkor az entitás osztályod tetején láhatsz egy docblock részt. Ez azért jön létre (azokról a sorokról beszélünk, amik px: -el kezdődnek), hogy az IDE, amiben dolgozol jobban tudja szolgálni a kényelmedet. Ilyen px: ... dokumentációs sorokkal találkozhatsz a modelben és a repositoryban is, de ha nem akarsz magaddal kiszúrni, akkor nem piszkálod, nem törlöd őket! :)
+
 ## Statikus metódusai
-Bizony vannak statikus metódusai, mert egy két példányosítást rá kell bízzunk. Annyira rábízzuk, hogy például a repository és model osztályokból példányokat kézzel te nem is fogsz példányosítani, azokat mind az entitás osztály statikus metódusaira bízhatod.
+Bizony vannak statikus metódusai, mert egy két példányosítást rá kell bízzunk. Annyira rábízzuk, hogy például a **repository** és **model** osztályokból objektumokat kézzel te nem is fogsz példányosítani, azokat mind az entitás osztály statikus metódusaira bízhatod.
 
 ---
 
@@ -25,11 +29,12 @@ Ez az a medótus, aki a repository singletont odaadja számodra.
 Ez pedig egy a hozzá tartozó model osztály egy példányát adja vissza.
 
 ## Konstruktor
+
 ##### `__construct($data = null, Repository $repository = null)`
 
 Amennyiben null a **$data** értéke, akkor egy üres objektum jön léter. Amennyiben viszont egy tömb, akkor az új objektum mezőit feltölti a tömbben kapott értékekkel.
 
-Az esetek többségében a **$repository**-t nem kell megadni, csak akkor ha ugyan azt az entitást több repository-n keresztül is elérheted. Ez ritka mint a fehér holló. Vagy annál is ritkább.
+Az esetek többségében a **$repository**-t nem kell megadnod - az alapértelmezett repository-t használja -, csak akkor ha ugyan azt az entitást több repository példányon keresztül is elérheted.
 
 ## Metódusai
 ##### `isExists():bool`
@@ -53,7 +58,7 @@ Törli az entitáshoz tartozó adatbázis sort.
 ---
 
 ##### `getRawData():array`
-Visszaadja az entitáshoz tartozó [Record](Record.md) nyers adatait.
+Visszaadja az entitáshoz tartozó Recordban tárolt nyers adatokat.
 
 ---
 
@@ -121,3 +126,7 @@ A következő metódusok az események megtörténte után futnak le automatikus
 ##### `onInsert()`
 ##### `onUpdate()`
 ##### `onDelete()`
+
+## Record
+
+Az entitás nem tárolja a saját adatait,  csak egy rekord objektumot. A rekord objektum az, aki tárolja a nyers adatbázisból érkező adatokat és szükség esetén fordítja őket. (pl.: MySql DateTime stringből php DateTime objektumot készít, és viszont) Az adatok kezelését a modellben megadott módon teszi.
