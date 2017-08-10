@@ -1,6 +1,8 @@
 # Access
 
-Magát a kapcsolatot kezelő osztály, konstruktorában egy connection url-t kap, amiben minden a kapcsolat felépítéshez szükséges paraméter szerepel. Az access nagyon sok metódussal segíti a hozzáférést az adatbázishoz, melyek között szerepel az összes CRUD metódus és még egy rakás egyéb segédmetódus is. A teljesség igénye nélkül a következőket használhatod
+Adatbázis hozzáférés.
+
+Magát a kapcsolatot kezelő osztály, konstruktorában egy connection url-t kap, amiben minden, a kapcsolat felépítéshez szükséges paraméter szerepel. Az access nagyon sok metódussal segíti a hozzáférést az adatbázishoz, melyek között szerepel az összes CRUD metódus és még egy rakás egyéb segédmetódus is. 
 
 ## SqlBuilder
 Mielőtt a lekérdezések részletezéséről olvashatnál, ismerd meg az SqlBuildert. Elég sok lekérdező metódus (és egyéb az Access-re épülő osztályok metódusai is) ugyan azt szignatúrát használja, ezért érdemes most elolvasnod, hogy mit is tud ez a funkció.
