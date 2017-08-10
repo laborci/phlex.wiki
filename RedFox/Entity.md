@@ -11,8 +11,6 @@ $newUserId = $user->save();
 ```
 Az entitás osztályok teljesen üresen jönnek létre, minden további metódust, amit használnak neked kell megírnod, hiszen azok már az entitásaid sajátjai lesznek.
 
-De ez nem azt jelenti, hogy az entitások buták, sőt az entitás nyújt kaput a repositoryk irányába is.
-
 ## Statikus metódusai
 Bizony vannak statikus metódusai, mert egy két példányosítást rá kell bízzunk. Annyira rábízzuk, hogy például a repository és model osztályokból példányokat kézzel te nem is fogsz példányosítani, azokat mind az entitás osztály statikus metódusaira bízhatod.
 
@@ -47,7 +45,7 @@ Elmenti az objektumodat és visszatérési értékként annak id-ját adja vissz
 Törli az entitáshoz tartozó adatbázis sort.
 
 #### getRawData()
-Visszaadja az entitáshoz tartozó [Record](redfox-record) nyers adatait.
+Visszaadja az entitáshoz tartozó [Record](Record.md) nyers adatait.
 
 #### setRepository(Repository $repository = null, $keepId = false)
 

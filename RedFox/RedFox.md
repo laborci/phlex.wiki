@@ -25,13 +25,13 @@ Minden entitásodnak rendelkeznie kell egy **"id"** mezővel, ami autoinkremens 
 
 ## RedFox alaposztályok
 ### Entity
-Az Entitás osztály (a fenti példában a User) egy példányát kapod a kezedbe, ha egy felhasználót kezelsz. [Bővebben](redfox-entity)
+Az Entitás osztály (a fenti példában a User) egy példányát kapod a kezedbe, ha egy felhasználót kezelsz. [Bővebben](Entity.md)
 
 ### Model
-A Model osztály az, ami leírja, hogy hogyan is néz ki az entitásod, milyen tulajdonságai, kapcsolatai vannak. [Bővebben](redfox-model)
+A Model osztály az, ami leírja, hogy hogyan is néz ki az entitásod, milyen tulajdonságai, kapcsolatai vannak. [Bővebben](Model.mdl)
 
 ### Repository
-A Repository osztály felel az entitásaid és az adatbázis közötti kapcsolatért [Bővebben](redfox-repository)
+A Repository osztály felel az entitásaid és az adatbázis közötti kapcsolatért [Bővebben](Repository.md)
 
 ## Cli
 Úgy döntöttünk, hogy kényelmetlen lenne minden egyes entitásodhoz kézzel lérehozni ezt a sok fájlt, ezért készítettünk hozzá egy kis segítséget.
