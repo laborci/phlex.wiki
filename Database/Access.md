@@ -20,30 +20,30 @@ SELECT * FROM `user` WHERE id='12345' AND age>18
 ```
 
 ## Adatlekérdező metódusok
-```php
-getRows(string $sql, ...$sqlParams)
-```
->**Ez az alapműködés.** Visszaadja a sorokat az SQL-ed alapján.
 
-```php
-getRowsWithKey(string $sql, ...$sqlParams)
-```
->Nagyon hasonlít a getRows-ra, a különbség annyi, hogy a sorokat egy **asszociatív tömbben** adja vissza, mégpedig úgy, hogy az eredmény első oszlopa lesz a tömb kulcsa.
+##### `getRows(string $sql, ...$sqlParams)`
 
-```php
-getRow(string $sql, ...$sqlParams)
-```
->**Egyetlen egy sort ad vissza.** Ha az sql-ed alapján több sor is lenne az eredmény, csak az első lesz az, amit ez a hívás válaszként ad.
+**Ez az alapműködés.** Visszaadja a sorokat az SQL-ed alapján.
 
-```php
-getRowById(string $table, int $id)
-```
->Egy sort ad vissza a megadott táblából, mégpedig az id mezőre szűrve.
+---
 
-```php
-getRowsById(string $table, array $ids)
-```
->Nagyon hasonló a **getRowById**-hoz, csak több sort ad vissza, hiszen több azonosítót is fogad az $ids tömbben.
+##### `getRowsWithKey(string $sql, ...$sqlParams)`
+Nagyon hasonlít a getRows-ra, a különbség annyi, hogy a sorokat egy **asszociatív tömbben** adja vissza, mégpedig úgy, hogy az eredmény első oszlopa lesz a tömb kulcsa.
+
+---
+
+##### `getRow(string $sql, ...$sqlParams)`
+**Egyetlen egy sort ad vissza.** Ha az sql-ed alapján több sor is lenne az eredmény, csak az első lesz az, amit ez a hívás válaszként ad.
+
+---
+
+##### `getRowById(string $table, int $id)`
+Egy sort ad vissza a megadott táblából, mégpedig az id mezőre szűrve.
+
+---
+
+##### `getRowsById(string $table, array $ids)`
+Nagyon hasonló a **getRowById**-hoz, csak több sort ad vissza, hiszen több azonosítót is fogad az $ids tömbben.
 
 ```php
 getValue(string $sql, ...$sqlParams)
