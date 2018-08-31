@@ -8,12 +8,12 @@ cd MyAwesome
 #### 2. Installáld a JS függőségeket!
 ```
 npm insall
-bower install
 ```
 #### 3. Futtasd le a build scriptet
 
 ```
 npm run build
+gulp build
 ```
 #### 4. Hozz létre egy üres adatbázist a projektedhez!
 
