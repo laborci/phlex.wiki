@@ -1,6 +1,6 @@
 # Phlex
 
-* [Installáció](Installation.md)
+* [Installáció](Installation)
 * [Fájlstruktúra](FileStructure.md)
 * [Konfiguráció](Configuration.md)
 * [Env](Env.md)
